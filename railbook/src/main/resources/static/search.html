@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Trains — RailBook</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header id="app-navbar"></header>
+
+<main>
+    <section class="page-header">
+        <div class="container page-header-row">
+            <div>
+                <h1>Search Trains &amp; Availability</h1>
+                <p>Find direct trains between Indian Railways station codes using RailKit.</p>
+            </div>
+            <a href="/" class="btn btn-outline btn-sm">&larr; PNR &amp; Train Lookup</a>
+        </div>
+    </section>
+
+    <section class="container section" style="padding-top: 0;">
+        <div class="card card-elevated" style="margin-bottom: 26px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap;">
+                <span class="badge badge-external">Live Data &bull; RailKit SDK</span>
+                <span class="muted" style="font-size: 0.84rem;">
+                    Cached automatically to conserve your monthly RailKit request quota.
+                </span>
+            </div>
+            <div id="rk-search-alert" class="alert hidden"></div>
+            <form id="rk-search-form" class="search-form-grid" novalidate>
+                <div class="field autocomplete-wrap">
+                    <label for="rk-from">From Station Code (type name to search)</label>
+                    <input class="input mono" id="rk-from" placeholder="e.g. NDLS" maxlength="50" required autocomplete="off">
+                    <div id="rk-from-menu" class="autocomplete-menu hidden"></div>
+                </div>
+                <button type="button" class="swap-btn" id="rk-swap-btn" title="Swap station codes" aria-label="Swap station codes">
+                    &#8646;
+                </button>
+                <div class="field autocomplete-wrap">
+                    <label for="rk-to">To Station Code (type name to search)</label>
+                    <input class="input mono" id="rk-to" placeholder="e.g. CNB" maxlength="50" required autocomplete="off">
+                    <div id="rk-to-menu" class="autocomplete-menu hidden"></div>
+                </div>
+                <div class="field">
+                    <label for="rk-date">Journey Date</label>
+                    <input class="input" id="rk-date" type="date" required>
+                </div>
+                <button type="submit" class="btn btn-primary" id="rk-search-submit" style="height: 44px; padding: 0 24px;">
+                    Search Trains
+                </button>
+            </form>
+        </div>
+
+        <div class="section-header">
+            <div>
+                <h2 id="rk-results-heading">Direct Trains</h2>
+                <span class="muted" id="rk-results-subtitle">Enter station codes (e.g. NDLS &rarr; CNB) and click Search Trains.</span>
+            </div>
+        </div>
+
+        <div id="rk-results" class="train-list"></div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>RailBook &mdash; RailKit Live Railway Data</span>
+        <span>
+            <a href="/">Home &amp; PNR</a> &middot;
+            <a href="/search.html">Search Trains</a>
+        </span>
+    </div>
+</footer>
+
+<script type="module" src="/js/search.js"></script>
+</body>
+</html>

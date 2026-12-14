@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RailBook — Indian Railways Search, Live Status &amp; PNR</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header id="app-navbar"></header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-badge">Real-Time Railway Data &bull; RailKit SDK</div>
+                <h1>Search Indian Railways routes, schedules, fares, and live train status.</h1>
+                <p>
+                    Every lookup queries RailKit directly through the private Node.js SDK bridge
+                    with response caching—no local mock database.
+                </p>
+            </div>
+            <div class="hero-highlights">
+                <div class="hero-stat-card">
+                    <strong>Stations</strong>
+                    <span>Debounced code lookup</span>
+                </div>
+                <div class="hero-stat-card">
+                    <strong>Trains</strong>
+                    <span>Direct routes &amp; stops</span>
+                </div>
+                <div class="hero-stat-card">
+                    <strong>Availability</strong>
+                    <span>Class &amp; quota fare check</span>
+                </div>
+                <div class="hero-stat-card">
+                    <strong>PNR &amp; Live</strong>
+                    <span>On-demand status updates</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="container search-overlap">
+        <div class="card card-elevated">
+            <div id="home-search-alert" class="alert hidden"></div>
+            <form id="home-search-form" class="search-form-grid" novalidate>
+                <div class="field autocomplete-wrap">
+                    <label for="home-from">From Station Code (type name to search)</label>
+                    <input class="input mono" id="home-from" placeholder="e.g. NDLS" maxlength="50" required autocomplete="off">
+                    <div id="home-from-menu" class="autocomplete-menu hidden"></div>
+                </div>
+                <button type="button" class="swap-btn" id="home-swap-btn" title="Swap stations" aria-label="Swap source and destination">
+                    &#8646;
+                </button>
+                <div class="field autocomplete-wrap">
+                    <label for="home-to">To Station Code (type name to search)</label>
+                    <input class="input mono" id="home-to" placeholder="e.g. CNB" maxlength="50" required autocomplete="off">
+                    <div id="home-to-menu" class="autocomplete-menu hidden"></div>
+                </div>
+                <div class="field">
+                    <label for="home-date">Journey Date</label>
+                    <input class="input" id="home-date" type="date" required>
+                </div>
+                <button type="submit" class="btn btn-accent" style="height: 44px; padding: 0 24px;">
+                    Search Trains
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="container section">
+        <div class="card" style="margin-bottom: 24px;">
+            <div class="section-header" style="margin-bottom: 12px;">
+                <div>
+                    <h2>10-Digit PNR Status Check</h2>
+                    <span class="muted">Fetch current passenger &amp; chart status from RailKit</span>
+                </div>
+            </div>
+            <div id="pnr-lookup-alert" class="alert hidden"></div>
+            <form id="pnr-lookup-form" style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <input class="input mono" id="pnr-lookup-input" type="text" maxlength="10" placeholder="Enter 10-digit PNR" style="flex: 1; min-width: 220px;" required>
+                <button type="submit" class="btn btn-primary" id="pnr-lookup-btn">Check PNR</button>
+            </form>
+            <div id="pnr-lookup-result" style="margin-top: 16px;"></div>
+        </div>
+
+        <div class="card">
+            <div class="section-header" style="margin-bottom: 12px;">
+                <div>
+                    <h2>Train Schedule &amp; Live Tracking</h2>
+                    <span class="muted">Look up any 5-digit Indian Railways train number</span>
+                </div>
+            </div>
+            <div id="train-lookup-alert" class="alert hidden"></div>
+            <form id="train-lookup-form" style="display: flex; gap: 12px; flex-wrap: wrap; align-items: end;">
+                <div class="field" style="flex: 1; min-width: 180px;">
+                    <label for="train-number-input">5-Digit Train Number</label>
+                    <input class="input mono" id="train-number-input" type="text" maxlength="5" placeholder="e.g. 12951" required>
+                </div>
+                <div class="field" style="min-width: 170px;">
+                    <label for="train-live-date">Date (for live tracking)</label>
+                    <input class="input" id="train-live-date" type="date">
+                </div>
+                <button type="button" class="btn btn-outline" id="train-schedule-btn" style="height: 44px;">Get Route &amp; Schedule</button>
+                <button type="submit" class="btn btn-primary" id="train-live-btn" style="height: 44px;">Check Live Status</button>
+            </form>
+            <div id="train-lookup-result" style="margin-top: 16px;"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer-inner">
+        <span>RailBook &mdash; RailKit Live Railway Data</span>
+        <span>
+            <a href="/">Home</a> &middot;
+            <a href="/search.html">Search Trains</a>
+        </span>
+    </div>
+</footer>
+
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>
